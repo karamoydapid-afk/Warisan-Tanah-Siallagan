@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cara Belanja - Warisan Tanah Siallagan</title>
+  <meta name="description" content="Panduan belanja di Warisan Tanah Siallagan: pilih produk, masukkan keranjang, checkout via WhatsApp, dan gunakan QR produk.">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+  <div class="shade" id="shade" onclick="closeLayers()"></div><div class="toast" id="toast"></div>
+  <header class="nav" id="nav"><div class="container nav-inner"><a class="brand" href="index.html">Warisan Tanah <span>Siallagan</span></a><ul class="nav-links"><li><a data-nav href="index.html">Beranda</a></li><li><a data-nav href="cerita.html">Cerita</a></li><li><a data-nav href="produk.html">Produk</a></li><li><a data-nav href="belanja.html">Cara Belanja</a></li></ul><div class="nav-actions"><button class="icon-btn" onclick="toggleCart()" aria-label="Buka keranjang">🛒<span class="cart-badge" id="cartBadge">0</span></button><button class="icon-btn menu-btn" onclick="openMenu()">☰</button></div></div></header>
+  <aside class="mobile-panel" id="mobilePanel"><a href="index.html">Beranda</a><a href="cerita.html">Cerita</a><a href="produk.html">Produk</a><a href="belanja.html">Cara Belanja</a></aside>
+  <aside class="cart-drawer" id="cartDrawer"><div class="drawer-head"><div class="drawer-title">Keranjang</div><button class="close-btn" onclick="toggleCart()">x</button></div><div class="drawer-body" id="cartItems"></div><div class="drawer-foot"><div class="subtotal"><span>Total</span><strong id="cartTotal">Rp 0</strong></div><button class="btn whatsapp" onclick="checkoutWhatsApp()">Beli di Tokopedia</button><button class="btn clear-cart" onclick="clearCart()">Kosongkan Keranjang</button></div></aside>
+
+  <section class="page-hero" style="--page-img:url('https://commons.wikimedia.org/wiki/Special:FilePath/Lake_Toba%3B_Tomok_seen_from_Ferry_%28DS%29.JPG')">
+    <div class="container">
+      <div class="eyebrow reveal">Panduan Belanja</div>
+      <h1 class="title reveal">Belanja produk Siallagan dibuat <em>sederhana</em></h1>
+      <p class="copy reveal">Tidak perlu membuat akun, tidak perlu mengisi formulir panjang. Website ini memakai keranjang sederhana dan checkout Tokopedia agar pembeli serta penjual sama-sama mudah menggunakannya.</p>
+    </div>
+  </section>
+
+  <main>
+    <section class="section lake">
+      <div class="container split">
+        <div>
+          <div class="eyebrow reveal">Alur Pembelian</div>
+          <h2 class="section-title reveal">Dari melihat produk sampai mengirim pesanan</h2>
+          <div class="steps reveal">
+            <div class="step"><div class="step-number">1</div><div><h3>Pilih produk dari katalog</h3><p>Buka halaman produk, gunakan pencarian atau kategori, lalu klik produk untuk membaca detailnya. Deskripsi dibuat lebih panjang agar pembeli paham rasa, fungsi, dan nilai budaya produk.</p></div></div>
+            <div class="step"><div class="step-number">2</div><div><h3>Masukkan ke keranjang</h3><p>Setelah memilih jumlah, produk akan masuk ke keranjang. Pembeli bisa menambah, mengurangi, atau menghapus item sebelum checkout.</p></div></div>
+            <div class="step"><div class="step-number">3</div><div><h3>Beli via Tokopedia</h3><p>Saat tombol beli ditekan, website langsung mengarahkan pembeli ke toko Tokopedia Warisan Tanah Siallagan. Pembeli bisa memilih produk dan menyelesaikan transaksi dengan aman.</p></div></div>
+            <div class="step"><div class="step-number">4</div><div><h3>Selesaikan transaksi di Tokopedia</h3><p>Transaksi diproses melalui platform Tokopedia. Pembayaran, pengecekan stok, dan pengiriman dikelola langsung di platform.</p></div></div>
+          </div>
+          <a class="btn btn-primary reveal" href="produk.html">Mulai Pilih Produk</a>
+        </div>
+        <div class="quote-panel reveal"><div><blockquote>"Yang penting pembeli mudah pesan, dan UMKM mudah menerima pesanan."</blockquote><cite>Sistem Warisan Tanah Siallagan</cite></div></div>
+      </div>
+    </section>
+
+    <section class="section dark">
+      <div class="container">
+        <div class="eyebrow reveal">QR Untuk Wisata</div>
+        <h2 class="section-title reveal">Cocok untuk toko, homestay, dan titik kunjungan</h2>
+        <div class="cards reveal">
+          <div class="info-card"><h3>Di toko fisik</h3><p>QR dapat ditempel di dekat produk. Saat stok display terbatas, pengunjung tetap bisa membuka katalog dan memesan varian lain.</p></div>
+          <div class="info-card"><h3>Di spot wisata</h3><p>QR bisa dipasang di meja informasi, dermaga, atau area tunggu sehingga wisatawan dapat melihat produk lokal sambil menikmati kunjungan.</p></div>
+          <div class="info-card"><h3>Di media sosial</h3><p>Link produk dapat dibagikan melalui WhatsApp, Instagram, atau poster digital untuk memperluas jangkauan UMKM.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="container"><div class="footer-grid"><div><a class="brand" href="index.html">Warisan Tanah <span>Siallagan</span></a><p>Etalase digital produk asli Desa Siallagan, Samosir.</p></div><div><h3>Menu</h3><a href="index.html">Beranda</a><a href="cerita.html">Cerita</a><a href="produk.html">Produk</a></div><div><h3>Bantuan</h3><a href="produk.html">Pilih Produk</a><a href="produk.html">QR Produk</a></div><div><h3>Kontak</h3><a href="https://www.tokopedia.com/warisan-siallagan" target="_blank" rel="noopener" target="_blank" rel="noopener">Tokopedia</a></div></div><div class="footer-bottom"><span>© 2026 Warisan Tanah Siallagan.</span><span>Belanja mudah via WhatsApp.</span></div><div class="photo-credit">Kredit foto: Wikimedia Commons dan foto produk pendukung berlisensi terbuka.</div></div></footer>
+  <script src="app.js"></script>
+</body>
+</html>

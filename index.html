@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Warisan Tanah Siallagan - Produk Asli Desa Siallagan, Samosir</title>
+  <meta name="description" content="Etalase digital produk UMKM Desa Siallagan, Samosir: kopi, ulos, rempah, kerajinan, dan oleh-oleh Danau Toba.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+  <div class="shade" id="shade" onclick="closeLayers()"></div>
+  <div class="toast" id="toast"></div>
+
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">Warisan Tanah <span>Siallagan</span></a>
+      <ul class="nav-links">
+        <li><a data-nav href="index.html">Beranda</a></li>
+        <li><a data-nav href="cerita.html">Cerita</a></li>
+        <li><a data-nav href="produk.html">Produk</a></li>
+        <li><a data-nav href="belanja.html">Cara Belanja</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="icon-btn" type="button" onclick="toggleCart()" aria-label="Buka keranjang">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+        <button class="icon-btn menu-btn" type="button" onclick="openMenu()" aria-label="Buka menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <aside class="mobile-panel" id="mobilePanel">
+    <a href="index.html">Beranda</a>
+    <a href="cerita.html">Cerita</a>
+    <a href="produk.html">Produk</a>
+    <a href="belanja.html">Cara Belanja</a>
+  </aside>
+
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="drawer-head"><div class="drawer-title">Keranjang</div><button class="close-btn" type="button" onclick="toggleCart()">x</button></div>
+    <div class="drawer-body" id="cartItems"></div>
+    <div class="drawer-foot">
+      <div class="subtotal"><span>Total</span><strong id="cartTotal">Rp 0</strong></div>
+      <button class="btn whatsapp" type="button" onclick="checkoutWhatsApp()">Beli di Tokopedia</button>
+      <button class="btn clear-cart" type="button" onclick="clearCart()">Kosongkan Keranjang</button>
+    </div>
+  </aside>
+
+  <section class="hero">
+    <div class="container hero-content">
+      <div class="eyebrow reveal">Produk asli Desa Siallagan</div>
+      <h1 class="title reveal">Warisan Budaya dari Tepian <em>Danau Toba</em></h1>
+      <p class="copy reveal">Warisan Tanah Siallagan adalah etalase digital untuk memperkenalkan produk lokal Desa Siallagan kepada lebih banyak orang. Di dalamnya ada kopi yang menyimpan aroma tanah Toba, ulos yang membawa doa dan simbol adat, rempah yang membangkitkan rasa, serta kerajinan yang lahir dari tangan-tangan pengrajin lokal Siallagan.</p>
+      <div class="hero-actions reveal">
+        <a class="btn btn-primary" href="produk.html">Jelajahi Produk</a>
+        <a class="btn btn-ghost" href="cerita.html">Baca Cerita</a>
+      </div>
+      <div class="hero-card reveal"><strong>47+</strong><span>UMKM lokal berpotensi terhubung ke pembeli melalui etalase digital.</span></div>
+    </div>
+  </section>
+
+  <div class="marquee"><div class="marquee-track">
+    <span>Kopi Arabika Samosir</span><span>Ulos Batak Asli</span><span>Andaliman Lokal</span><span>Kerajinan Gorga</span><span>Pesan via WhatsApp</span>
+    <span>Kopi Arabika Samosir</span><span>Ulos Batak Asli</span><span>Andaliman Lokal</span><span>Kerajinan Gorga</span><span>Pesan via WhatsApp</span>
+  </div></div>
+
+  <main>
+    <section class="section dark">
+      <div class="container split">
+        <div class="photo-stack reveal">
+          <div class="photo-main photo-tomok"></div>
+          <div class="photo-small photo-sawah"></div>
+        </div>
+        <div>
+          <div class="eyebrow reveal">Tentang Siallagan</div>
+          <h2 class="section-title reveal">Sebuah desa wisata dengan cerita yang <em>hidup</em></h2>
+          <div class="copy reveal">
+            <p>Siallagan bukan hanya titik singgah di Pulau Samosir. Bagi banyak pengunjung, Siallagan adalah pintu untuk mengenal warisan budaya Batak Toba yang kaya: dari Batu Kursi Raja Siallagan, rumah adat, hingga panorama Danau Toba yang memukau.</p>
+            <p>Website ini dibuat agar pengalaman itu tidak berhenti saat wisatawan pulang. Produk yang mereka temui di desa dapat ditemukan kembali secara online, dipesan dengan mudah, dan dibagikan kepada keluarga atau teman.</p>
+          </div>
+          <div class="stats reveal">
+            <div class="stat"><strong>47+</strong><span>UMKM Aktif</span></div>
+            <div class="stat"><strong>120+</strong><span>Produk Lokal</span></div>
+            <div class="stat"><strong>100%</strong><span>Cerita Toba</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section brown">
+      <div class="container">
+        <div class="products-head">
+          <div>
+            <div class="eyebrow reveal">Produk Pilihan</div>
+            <h2 class="section-title reveal">Oleh-oleh yang membawa <em>ingatan</em></h2>
+          </div>
+          <p class="copy reveal">Beberapa produk unggulan ini dipilih untuk mewakili rasa, tekstur, dan budaya Tomok. Lihat katalog lengkap untuk memilih produk yang paling cocok untuk dibawa pulang.</p>
+        </div>
+        <div class="product-grid" id="productGrid" data-limit="3"></div>
+        <div style="margin-top:28px"><a class="btn btn-primary" href="produk.html">Lihat Semua Produk</a></div>
+      </div>
+    </section>
+
+    <section class="section lake">
+      <div class="container split">
+        <div>
+          <div class="eyebrow reveal">Belanja Mudah</div>
+          <h2 class="section-title reveal">Pilih produk, masuk keranjang, lalu <em>beli di Tokopedia</em></h2>
+          <div class="copy reveal">
+            <p>Alur belanja dibuat sederhana agar cocok untuk pengunjung wisata, pembeli rumahan, dan pelaku UMKM yang ingin menerima pesanan tanpa sistem yang rumit. Cukup pilih produk, cek total, lalu klik tombol dan Anda akan diarahkan ke toko Tokopedia Warisan Tanah Siallagan untuk menyelesaikan transaksi dengan aman.</p>
+            <p>Untuk lokasi wisata, QR produk juga bisa dicetak dan ditempel di area toko, homestay, dermaga, atau titik kunjungan. Pengunjung tinggal scan dan langsung melihat produk terkait.</p>
+          </div>
+          <div style="margin-top:26px"><a class="btn btn-primary" href="belanja.html">Pelajari Cara Belanja</a></div>
+        </div>
+        <div class="quote-panel reveal"><div><blockquote>"Dari Siallagan ke seluruh Indonesia, produk lokal bisa berjalan lebih jauh."</blockquote><cite>Warisan Tanah Siallagan</cite></div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div><a class="brand" href="index.html">Warisan Tanah <span>Siallagan</span></a><p>Etalase digital produk asli Desa Siallagan, Samosir. Dibuat untuk membantu produk lokal tampil lebih percaya diri.</p></div>
+        <div><h3>Menu</h3><a href="cerita.html">Cerita</a><a href="produk.html">Produk</a><a href="belanja.html">Cara Belanja</a></div>
+        <div><h3>Produk</h3><a href="produk.html">Kopi</a><a href="produk.html">Ulos</a><a href="produk.html">Rempah</a></div>
+        <div><h3>Kontak</h3><a href="https://www.tokopedia.com/warisan-siallagan" target="_blank" rel="noopener" target="_blank" rel="noopener">Tokopedia</a><a href="produk.html">Belanja Produk</a></div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 Warisan Tanah Siallagan. Desa Siallagan, Samosir.</span><span>Produk lokal, rasa Danau Toba.</span></div>
+      <div class="photo-credit">Kredit foto: Wikimedia Commons dan foto produk pendukung berlisensi terbuka.</div>
+    </div>
+  </footer>
+
+  <div class="modal" id="productModal" onclick="closeModalFromBackdrop(event)">
+    <div class="modal-card">
+      <button class="close-btn modal-close" type="button" onclick="closeModal()">x</button>
+      <img id="modalImage" src="" alt="">
+      <div class="modal-content">
+        <div class="eyebrow" id="modalCategory">Produk</div>
+        <h2 id="modalName">Nama Produk</h2>
+        <p id="modalDescription">Deskripsi produk.</p>
+        <div class="modal-price" id="modalPrice">Rp 0</div>
+        <div class="modal-actions"><div class="qty"><button type="button" onclick="changeModalQty(-1)">-</button><strong id="modalQty">1</strong><button type="button" onclick="changeModalQty(1)">+</button></div><button class="btn btn-primary" type="button" onclick="addModalToCart()">Tambah ke Keranjang</button></div>
+        <div class="modal-qr"><div id="modalQrBox" class="qr-box"></div><span>Scan QR ini untuk membuka produk yang sama.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
