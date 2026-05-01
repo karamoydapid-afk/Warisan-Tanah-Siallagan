@@ -16,7 +16,7 @@ const PRODUCTS = [
     price: 45000,
     category: "Makanan",
     badge: "Inovasi",
-    image: "img/gummy-coffee.jpeg",
+    image: "gummy-coffee.jpeg",
     description: "Camilan modern yang terinspirasi dari kopi lokal. Cocok untuk oleh-oleh ringan, mudah dibawa, dan menjadi cara baru mengenalkan cita rasa kopi Tomok kepada generasi muda."
   },
   {
