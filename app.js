@@ -1,218 +1,375 @@
-const TOKOPEDIA_URL = "https://tk.tokopedia.com/ZS9m64F6x/"; // Ganti dengan URL toko Tokopedia Anda
-const STORAGE_CART = "tomok_multi_cart";
+/* ============================================================
+   Rangkai Kriya — app.js
+   Semua logika interaktif website: menu mobile, navbar scroll,
+   render produk, filter & pencarian, keranjang belanja,
+   modal quick-view, checkout via WhatsApp, dan animasi reveal.
+   ============================================================ */
+
+/* --------------------------------------------------------
+   TODO: ganti nomor WhatsApp toko dengan nomor asli (format 62xxxxxxxxxx)
+-------------------------------------------------------- */
+const WHATSAPP_NUMBER = "6280000000000";
+
+/* --------------------------------------------------------
+   DATA PRODUK
+   TODO: ganti nama, harga, deskripsi, kategori, dan path gambar
+   dengan produk asli. Path gambar mengarah ke folder img/ —
+   letakkan foto produkmu di sana dengan nama file yang sama,
+   atau ubah path-nya sesuai nama file fotomu.
+-------------------------------------------------------- */
 const PRODUCTS = [
   {
-    id: 1,
-    name: "Kopi Arabika Toba",
-    price: 85000,
-    category: "Kopi",
-    badge: "Bestseller",
-    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Coffee%20beans%20from%20Tasikmalaya%2020170518.jpg",
-    description: "Kopi Arabika pilihan dari kawasan Toba yang diproses untuk mempertahankan aroma alami. Rasanya lembut, sedikit cokelat, dengan sentuhan buah yang cocok untuk diseduh manual maupun kopi tubruk."
-  },
-  {
-    id: 2,
-    name: "Gummy Kopi Premium",
-    price: 45000,
-    category: "Makanan",
-    badge: "Inovasi",
-    image: "gummy-coffee.jpeg",
-    description: "Camilan modern yang terinspirasi dari kopi lokal. Cocok untuk oleh-oleh ringan, mudah dibawa, dan menjadi cara baru mengenalkan cita rasa kopi Tomok kepada generasi muda."
-  },
-  {
-    id: 3,
+    id: "ulos-ragihotang",
     name: "Ulos Ragi Hotang",
-    price: 320000,
-    category: "Kain",
-    badge: "Budaya",
-    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Ceremonial%20cloth%20(ulos)%20from%20Batak,%20Indonesia,%20Honolulu%20Museum%20of%20Art,%205099.1.JPG",
-    description: "Kain ulos bernuansa tradisional Batak yang melambangkan ikatan, doa, dan penghormatan. Setiap motif membawa cerita tentang keluarga, adat, dan kehangatan masyarakat Toba."
+    category: "tenun",
+    price: 450000,
+    badge: "Favorit",
+    desc: "Tenun ulos motif Ragi Hotang, ditenun tangan oleh pengrajin di Samosir.",
+    img: "img/produk-ulos-ragihotang.jpg"
   },
   {
-    id: 4,
-    name: "Ukiran Gorga Batak",
-    price: 175000,
-    category: "Kerajinan",
-    badge: "Handmade",
-    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Tomok,%20Toba%20Samosir%20(14).JPG",
-    description: "Dekorasi bermotif gorga yang terinspirasi dari ornamen rumah adat Batak. Produk ini cocok menjadi pajangan rumah, hadiah, atau penanda ruang bernuansa budaya."
+    id: "ulos-sadum",
+    name: "Ulos Sadum",
+    category: "tenun",
+    price: 380000,
+    badge: "",
+    desc: "Ulos Sadum dengan warna cerah, biasa dipakai dalam acara sukacita.",
+    img: "img/produk-ulos-sadum.jpg"
   },
   {
-    id: 5,
-    name: "Andaliman Samosir",
-    price: 35000,
-    category: "Rempah",
-    badge: "Lokal",
-    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Andaliman%20is%20Batak%20Pepper.jpg",
-    description: "Rempah khas Batak dengan aroma citrus yang segar dan sensasi hangat yang unik. Andaliman membuat masakan ikan, sambal, dan hidangan khas Toba terasa lebih hidup."
+    id: "anyaman-tas-pandan",
+    name: "Tas Anyaman Pandan",
+    category: "anyaman",
+    price: 165000,
+    badge: "Baru",
+    desc: "Tas harian dari anyaman daun pandan kering, kuat dan ringan dibawa.",
+    img: "img/produk-tas-pandan.jpg"
   },
   {
-    id: 6,
-    name: "Kopi Luwak Toba",
-    price: 180000,
-    category: "Kopi",
-    badge: "Premium",
-    image: "https://commons.wikimedia.org/wiki/Special:FilePath/Coffee%20beans%20from%20Tasikmalaya%20in%20a%20glass%20container%2020170518.jpg",
-    description: "Varian kopi premium untuk penikmat rasa yang lebih halus dan kompleks. Cocok dijadikan hadiah eksklusif atau koleksi rasa dari kawasan Danau Toba."
+    id: "anyaman-tikar",
+    name: "Tikar Anyaman Rotan",
+    category: "anyaman",
+    price: 220000,
+    badge: "",
+    desc: "Tikar rotan buatan tangan, cocok untuk lantai atau alas duduk.",
+    img: "img/produk-tikar-rotan.jpg"
+  },
+  {
+    id: "ukiran-gorga",
+    name: "Panel Ukiran Gorga",
+    category: "ukiran",
+    price: 310000,
+    badge: "",
+    desc: "Ukiran kayu motif Gorga khas rumah adat Batak, untuk hiasan dinding.",
+    img: "img/produk-ukiran-gorga.jpg"
+  },
+  {
+    id: "ukiran-miniatur-bolon",
+    name: "Miniatur Rumah Bolon",
+    category: "ukiran",
+    price: 275000,
+    badge: "Baru",
+    desc: "Miniatur rumah adat Batak, diukir tangan dari kayu lokal.",
+    img: "img/produk-miniatur-bolon.jpg"
   }
 ];
-const CATEGORIES = ["Semua", "Kopi", "Makanan", "Kain", "Kerajinan", "Rempah"];
 
-let cart = JSON.parse(localStorage.getItem(STORAGE_CART) || "[]");
-let activeCategory = "Semua";
-let activeProduct = null;
-let modalQty = 1;
+/* --------------------------------------------------------
+   STATE KERANJANG (disimpan di localStorage agar tidak
+   hilang saat halaman ditutup/di-refresh)
+-------------------------------------------------------- */
+let cart = loadCart();
 
-const byId = id => document.getElementById(id);
-const rupiah = value => "Rp " + Number(value).toLocaleString("id-ID");
-const QR_INSTAGRAM = "https://www.instagram.com/toba.nabasa?igsh=bXhteGU3MnE0c2hh&utm_source=qr";
-const productUrl = id => QR_INSTAGRAM;
+function loadCart() {
+  try {
+    return JSON.parse(localStorage.getItem("rk_cart")) || {};
+  } catch (e) {
+    return {};
+  }
+}
 
-function saveCart(){localStorage.setItem(STORAGE_CART,JSON.stringify(cart))}
-function showToast(message){
-  const toast=byId("toast"); if(!toast)return;
-  toast.textContent=message; toast.classList.add("show");
-  clearTimeout(showToast.timer); showToast.timer=setTimeout(()=>toast.classList.remove("show"),2200);
+function saveCart() {
+  localStorage.setItem("rk_cart", JSON.stringify(cart));
 }
-function openMenu(){byId("mobilePanel")?.classList.add("open");byId("shade")?.classList.add("open");document.body.classList.add("locked")}
-function closeLayers(){byId("mobilePanel")?.classList.remove("open");byId("cartDrawer")?.classList.remove("open");byId("shade")?.classList.remove("open");document.body.classList.remove("locked")}
-function toggleCart(){
-  const drawer=byId("cartDrawer"); if(!drawer)return;
-  const opening=!drawer.classList.contains("open");
-  drawer.classList.toggle("open"); byId("shade")?.classList.toggle("open",opening); document.body.classList.toggle("locked",opening); renderCart();
-}
-function renderCart(){
-  const badge=byId("cartBadge");
-  const totalQty=cart.reduce((sum,item)=>sum+item.qty,0);
-  if(badge){badge.textContent=totalQty;badge.classList.toggle("show",totalQty>0)}
-  const items=byId("cartItems"), total=byId("cartTotal"); if(!items||!total)return;
-  if(!cart.length){items.innerHTML=`<div class="cart-empty">Keranjang masih kosong.<br>Pilih produk Tomok favorit Anda.</div>`;total.textContent="Rp 0";return}
-  items.innerHTML=cart.map(item=>`
-    <div class="cart-item">
-      <img src="${item.image}" alt="${item.name}">
-      <div>
-        <div class="cart-name">${item.name}</div>
-        <div class="cart-price">${rupiah(item.price)}</div>
-        <div class="qty">
-          <button type="button" onclick="changeCartQty(${item.id},-1)">-</button>
-          <span>${item.qty}</span>
-          <button type="button" onclick="changeCartQty(${item.id},1)">+</button>
-        </div>
-      </div>
-      <button class="remove-btn" type="button" onclick="removeFromCart(${item.id})" aria-label="Hapus ${item.name}">x</button>
-    </div>`).join("");
-  total.textContent=rupiah(cart.reduce((sum,item)=>sum+item.price*item.qty,0));
-}
-function addToCart(id,qty=1){
-  const product=PRODUCTS.find(item=>item.id===id); if(!product)return;
-  const item=cart.find(entry=>entry.id===id);
-  if(item)item.qty+=qty;else cart.push({...product,qty});
-  saveCart();renderCart();showToast(`${product.name} masuk keranjang`);
-}
-function changeCartQty(id,delta){
-  const item=cart.find(entry=>entry.id===id); if(!item)return;
-  item.qty+=delta; if(item.qty<=0)cart=cart.filter(entry=>entry.id!==id);
-  saveCart();renderCart();
-}
-function removeFromCart(id){cart=cart.filter(item=>item.id!==id);saveCart();renderCart()}
-function clearCart(){cart=[];saveCart();renderCart();showToast("Keranjang dikosongkan")}
-function checkoutWhatsApp(){
-  if(!cart.length){showToast("Keranjang masih kosong");return}
-  showToast("Mengarahkan ke Tokopedia...");
-  setTimeout(()=>window.open(TOKOPEDIA_URL,"_blank","noopener"),600);
-}
-function checkoutTokopedia(){checkoutWhatsApp()}
 
-function renderFilters(){
-  const target=byId("filterPills"); if(!target)return;
-  target.innerHTML=CATEGORIES.map(category=>`<button class="pill ${category===activeCategory?"active":""}" type="button" onclick="setCategory('${category}')">${category}</button>`).join("");
+function formatRupiah(n) {
+  return "Rp" + n.toLocaleString("id-ID");
 }
-function setCategory(category){activeCategory=category;renderFilters();renderProducts()}
-function filterProducts(){renderProducts()}
-function renderProducts(){
-  const grid=byId("productGrid"); if(!grid)return;
-  const search=byId("searchInput")?.value.trim().toLowerCase()||"";
-  const limit=Number(grid.dataset.limit||PRODUCTS.length);
-  const list=PRODUCTS.filter(product=>{
-    const category=activeCategory==="Semua"||product.category===activeCategory;
-    const query=!search||`${product.name} ${product.category} ${product.description}`.toLowerCase().includes(search);
-    return category&&query;
-  }).slice(0,limit);
-  grid.innerHTML=list.length?list.map(product=>`
-    <article class="product-card reveal">
-      <button type="button" onclick="openProduct(${product.id})" style="all:unset;display:block;cursor:pointer;width:100%">
-        <div class="product-media">
-          <img src="${product.image}" alt="${product.name}" loading="lazy">
-          ${product.badge?`<span class="badge">${product.badge}</span>`:""}
-        </div>
-        <div class="product-body">
-          <div class="product-category">${product.category}</div>
-          <h3 class="product-name">${product.name}</h3>
-          <p class="product-desc">${product.description}</p>
-          <div class="product-bottom">
-            <span class="price">${rupiah(product.price)}</span>
-            <button class="small-btn" type="button" onclick="event.stopPropagation();addToCart(${product.id})">+ Keranjang</button>
-          </div>
-        </div>
-      </button>
-    </article>`).join(""):`<div class="empty-state">Produk tidak ditemukan. Coba kata kunci atau kategori lain.</div>`;
-  observeReveals();
-}
-function renderQrCards(){
-  const grid=byId("qrGrid"); if(!grid)return;
-  // Tampilkan satu QR besar untuk Instagram @toba.nabasa
-  grid.innerHTML=`
-    <div class="qr-card" style="grid-column:1/-1;max-width:260px;margin:0 auto">
-      <div class="qr-box" id="qr-instagram" style="width:160px;height:160px;margin:0 auto 12px"></div>
-      <div class="qr-name">@toba.nabasa</div>
-      <div class="qr-price">Instagram Warisan Tanah Siallagan</div>
-    </div>`;
-  setTimeout(()=>drawQr(byId("qr-instagram"),QR_INSTAGRAM,146),0);
-}
-function drawQr(element,text,size){
-  if(!element)return;
-  if(!window.QRCode){element.textContent="QR";return}
-  element.innerHTML="";
-  new QRCode(element,{text,width:size,height:size,colorDark:"#17110e",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.M});
-}
-function openProduct(id,updateHash=true){
-  const product=PRODUCTS.find(item=>item.id===id); if(!product)return;
-  activeProduct=product; modalQty=1;
-  byId("modalImage").src=product.image; byId("modalImage").alt=product.name;
-  byId("modalCategory").textContent=product.category; byId("modalName").textContent=product.name;
-  byId("modalDescription").textContent=product.description; byId("modalPrice").textContent=rupiah(product.price);
-  byId("modalQty").textContent=modalQty; drawQr(byId("modalQrBox"),productUrl(product.id),90);
-  byId("productModal").classList.add("open"); document.body.classList.add("locked");
-  if(updateHash)history.replaceState(null,"",`#product-${product.id}`);
-}
-function closeModal(){
-  byId("productModal")?.classList.remove("open"); document.body.classList.remove("locked");
-  if(location.hash.startsWith("#product-"))history.replaceState(null,"",location.pathname+location.search);
-}
-function closeModalFromBackdrop(event){if(event.target===byId("productModal"))closeModal()}
-function changeModalQty(delta){modalQty=Math.max(1,modalQty+delta);byId("modalQty").textContent=modalQty}
-function addModalToCart(){if(!activeProduct)return;addToCart(activeProduct.id,modalQty);closeModal()}
 
-let revealObserver;
-function observeReveals(){
-  if(!revealObserver)return;
-  document.querySelectorAll(".reveal:not(.visible)").forEach(el=>revealObserver.observe(el));
+/* --------------------------------------------------------
+   NAVBAR: efek scroll + menu mobile
+-------------------------------------------------------- */
+const siteNav = document.getElementById("siteNav");
+const menuBtn = document.getElementById("menuBtn");
+const mobilePanel = document.getElementById("mobilePanel");
+const shade = document.getElementById("shade");
+
+window.addEventListener("scroll", () => {
+  siteNav.classList.toggle("scrolled", window.scrollY > 40);
+});
+
+function openMobilePanel() {
+  mobilePanel.classList.add("open");
+  shade.classList.add("open");
+  document.body.classList.add("locked");
 }
-function initActiveNav(){
-  const page=(location.pathname.split("/").pop()||"index.html").toLowerCase();
-  document.querySelectorAll("[data-nav]").forEach(link=>{
-    const target=link.getAttribute("href").split("#")[0]||"index.html";
-    link.classList.toggle("active",target.toLowerCase()===page);
+function closeMobilePanel() {
+  mobilePanel.classList.remove("open");
+  if (!cartDrawer.classList.contains("open") && !productModal.classList.contains("open")) {
+    shade.classList.remove("open");
+    document.body.classList.remove("locked");
+  }
+}
+if (menuBtn) menuBtn.addEventListener("click", openMobilePanel);
+mobilePanel.querySelectorAll("a").forEach(a => a.addEventListener("click", closeMobilePanel));
+
+/* --------------------------------------------------------
+   KERANJANG: buka/tutup drawer
+-------------------------------------------------------- */
+const cartBtn = document.getElementById("cartBtn");
+const cartDrawer = document.getElementById("cartDrawer");
+const closeCartBtn = document.getElementById("closeCart");
+const clearCartBtn = document.getElementById("clearCartBtn");
+const checkoutBtn = document.getElementById("checkoutBtn");
+
+function openCart() {
+  cartDrawer.classList.add("open");
+  shade.classList.add("open");
+  document.body.classList.add("locked");
+}
+function closeCart() {
+  cartDrawer.classList.remove("open");
+  if (!mobilePanel.classList.contains("open") && !productModal.classList.contains("open")) {
+    shade.classList.remove("open");
+    document.body.classList.remove("locked");
+  }
+}
+if (cartBtn) cartBtn.addEventListener("click", openCart);
+if (closeCartBtn) closeCartBtn.addEventListener("click", closeCart);
+shade.addEventListener("click", () => {
+  closeCart();
+  closeMobilePanel();
+  closeModal();
+});
+
+if (clearCartBtn) {
+  clearCartBtn.addEventListener("click", () => {
+    cart = {};
+    saveCart();
+    renderCart();
+    showToast("Keranjang dikosongkan");
   });
 }
-function init(){
-  revealObserver=new IntersectionObserver(entries=>{
-    entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("visible");revealObserver.unobserve(entry.target)}})
-  },{threshold:.12});
-  initActiveNav(); renderCart(); renderFilters(); renderProducts(); renderQrCards(); observeReveals();
-  window.addEventListener("scroll",()=>byId("nav")?.classList.toggle("scrolled",scrollY>40),{passive:true});
-  window.addEventListener("keydown",event=>{if(event.key==="Escape"){closeModal();closeLayers()}});
-  window.addEventListener("hashchange",()=>{const match=location.hash.match(/^#product-(\d+)/);if(match)openProduct(Number(match[1]),false)});
-  const initial=location.hash.match(/^#product-(\d+)/); if(initial)setTimeout(()=>openProduct(Number(initial[1]),false),250);
+
+function addToCart(productId, qty = 1) {
+  cart[productId] = (cart[productId] || 0) + qty;
+  saveCart();
+  renderCart();
+  const product = PRODUCTS.find(p => p.id === productId);
+  showToast((product ? product.name : "Produk") + " ditambahkan ke keranjang");
 }
-document.addEventListener("DOMContentLoaded",init);
+
+function removeFromCart(productId) {
+  delete cart[productId];
+  saveCart();
+  renderCart();
+}
+
+function changeQty(productId, delta) {
+  if (!cart[productId]) return;
+  cart[productId] += delta;
+  if (cart[productId] <= 0) delete cart[productId];
+  saveCart();
+  renderCart();
+}
+
+function renderCart() {
+  const body = document.getElementById("cartBody");
+  const badge = document.getElementById("cartBadge");
+  const subtotalEl = document.getElementById("cartSubtotal");
+  const ids = Object.keys(cart);
+
+  const totalQty = ids.reduce((sum, id) => sum + cart[id], 0);
+  badge.textContent = totalQty;
+  badge.classList.toggle("show", totalQty > 0);
+
+  if (ids.length === 0) {
+    body.innerHTML = '<div class="cart-empty">Keranjangmu masih kosong.</div>';
+    subtotalEl.textContent = formatRupiah(0);
+    return;
+  }
+
+  let subtotal = 0;
+  body.innerHTML = ids.map(id => {
+    const p = PRODUCTS.find(prod => prod.id === id);
+    if (!p) return "";
+    const qty = cart[id];
+    subtotal += p.price * qty;
+    return `
+      <div class="cart-item">
+        <img src="${p.img}" alt="${p.name}">
+        <div>
+          <div class="cart-name">${p.name}</div>
+          <div class="cart-price">${formatRupiah(p.price)}</div>
+          <div class="qty">
+            <button onclick="changeQty('${p.id}', -1)">-</button>
+            <span>${qty}</span>
+            <button onclick="changeQty('${p.id}', 1)">+</button>
+          </div>
+        </div>
+        <button class="remove-btn" onclick="removeFromCart('${p.id}')">✕</button>
+      </div>
+    `;
+  }).join("");
+
+  subtotalEl.textContent = formatRupiah(subtotal);
+}
+
+if (checkoutBtn) {
+  checkoutBtn.addEventListener("click", () => {
+    const ids = Object.keys(cart);
+    if (ids.length === 0) {
+      showToast("Keranjang masih kosong");
+      return;
+    }
+    let message = "Halo Rangkai Kriya, saya ingin memesan:\n";
+    let subtotal = 0;
+    ids.forEach(id => {
+      const p = PRODUCTS.find(prod => prod.id === id);
+      if (!p) return;
+      const qty = cart[id];
+      subtotal += p.price * qty;
+      message += `- ${p.name} x${qty} (${formatRupiah(p.price * qty)})\n`;
+    });
+    message += `\nTotal: ${formatRupiah(subtotal)}`;
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+    window.open(url, "_blank");
+  });
+}
+
+/* --------------------------------------------------------
+   PRODUK: render grid, filter kategori, pencarian
+-------------------------------------------------------- */
+const productGrid = document.getElementById("productGrid");
+const searchInput = document.getElementById("searchInput");
+const filterPills = document.getElementById("filterPills");
+let activeFilter = "semua";
+
+function renderProducts() {
+  if (!productGrid) return;
+  const query = (searchInput ? searchInput.value : "").toLowerCase().trim();
+
+  const filtered = PRODUCTS.filter(p => {
+    const matchesFilter = activeFilter === "semua" || p.category === activeFilter;
+    const matchesQuery = !query || p.name.toLowerCase().includes(query) || p.desc.toLowerCase().includes(query);
+    return matchesFilter && matchesQuery;
+  });
+
+  if (filtered.length === 0) {
+    productGrid.innerHTML = '<div class="empty-state">Produk tidak ditemukan. Coba kata kunci lain.</div>';
+    return;
+  }
+
+  productGrid.innerHTML = filtered.map(p => `
+    <div class="product-card">
+      <div class="product-media">
+        ${p.badge ? `<span class="badge">${p.badge}</span>` : ""}
+        <img src="${p.img}" alt="${p.name}" onclick="openModal('${p.id}')">
+      </div>
+      <div class="product-body">
+        <div class="product-category">${p.category}</div>
+        <div class="product-name">${p.name}</div>
+        <p class="product-desc">${p.desc}</p>
+        <div class="product-bottom">
+          <span class="price">${formatRupiah(p.price)}</span>
+          <button class="small-btn" onclick="addToCart('${p.id}')">+ Keranjang</button>
+        </div>
+      </div>
+    </div>
+  `).join("");
+}
+
+if (searchInput) searchInput.addEventListener("input", renderProducts);
+if (filterPills) {
+  filterPills.querySelectorAll(".pill").forEach(pill => {
+    pill.addEventListener("click", () => {
+      filterPills.querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
+      pill.classList.add("active");
+      activeFilter = pill.dataset.filter;
+      renderProducts();
+    });
+  });
+}
+
+/* --------------------------------------------------------
+   MODAL QUICK-VIEW PRODUK
+-------------------------------------------------------- */
+const productModal = document.getElementById("productModal");
+const closeModalBtn = document.getElementById("closeModal");
+const modalAddBtn = document.getElementById("modalAddBtn");
+let currentModalProduct = null;
+
+function openModal(productId) {
+  const p = PRODUCTS.find(prod => prod.id === productId);
+  if (!p) return;
+  currentModalProduct = p.id;
+  document.getElementById("modalImg").src = p.img;
+  document.getElementById("modalImg").alt = p.name;
+  document.getElementById("modalCategory").textContent = p.category;
+  document.getElementById("modalName").textContent = p.name;
+  document.getElementById("modalDesc").textContent = p.desc;
+  document.getElementById("modalPrice").textContent = formatRupiah(p.price);
+  productModal.classList.add("open");
+  shade.classList.add("open");
+  document.body.classList.add("locked");
+}
+
+function closeModal() {
+  productModal.classList.remove("open");
+  if (!cartDrawer.classList.contains("open") && !mobilePanel.classList.contains("open")) {
+    shade.classList.remove("open");
+    document.body.classList.remove("locked");
+  }
+}
+
+if (closeModalBtn) closeModalBtn.addEventListener("click", closeModal);
+if (modalAddBtn) {
+  modalAddBtn.addEventListener("click", () => {
+    if (currentModalProduct) {
+      addToCart(currentModalProduct);
+      closeModal();
+    }
+  });
+}
+
+/* --------------------------------------------------------
+   TOAST NOTIFIKASI
+-------------------------------------------------------- */
+let toastTimer = null;
+function showToast(message) {
+  const toast = document.getElementById("toast");
+  toast.textContent = message;
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+}
+
+/* --------------------------------------------------------
+   ANIMASI REVEAL SAAT SCROLL
+-------------------------------------------------------- */
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll(".reveal").forEach(el => revealObserver.observe(el));
+
+/* --------------------------------------------------------
+   INISIALISASI
+-------------------------------------------------------- */
+renderProducts();
+renderCart();
