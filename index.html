@@ -2,289 +2,245 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rangkai Kriya — Kriya Tangan Tepi Danau Toba</title>
-<meta name="description" content="Rangkai Kriya menghadirkan tenun ulos, anyaman, dan ukiran kayu asli buatan tangan pengrajin di tepi Danau Toba.">
-
-<!-- Font: Poppins, mengikuti tema warna & tipografi ladanglima.com -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,600&display=swap" rel="stylesheet">
-
-<link rel="stylesheet" href="style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rangkai Kriya — Anyaman Rotan &amp; Bambu Buatan Tangan</title>
+<!-- GANTI: deskripsi singkat UMKM kamu untuk hasil pencarian Google -->
+<meta name="description" content="Rangkai Kriya adalah UMKM anyaman rotan dan bambu buatan tangan pengrajin lokal. Belanja keranjang, lampu hias, tas, dan perabot rumah dari bahan alami.">
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-<!-- ============ NAVBAR ============ -->
-<header class="nav" id="siteNav">
-  <div class="container nav-inner">
-    <a href="index.html" class="brand">Rangkai<span>Kriya</span></a>
-
+<header class="site">
+  <div class="wrap nav">
+    <a href="index.html" class="logo"><span>*</span> Rangkai Kriya</a>
+    <!-- GANTI: nama UMKM & logo. Kalau punya file logo, ganti teks di atas dengan <img src="assets/logo.png" alt="Nama UMKM"> -->
     <ul class="nav-links">
-      <li><a href="index.html" class="active">Beranda</a></li>
+      <li><a href="index.html">Beranda</a></li>
       <li><a href="produk.html">Produk</a></li>
       <li><a href="belanja.html">Belanja</a></li>
-      <li><a href="cerita.html">Cerita</a></li>
-      <li><a href="index.html#kontak">Kontak</a></li>
+      <li><a href="cerita.html">Cerita Kami</a></li>
+      <li><a href="kontak.html">Kontak</a></li>
     </ul>
-
-    <div class="nav-actions">
-      <button class="icon-btn" id="cartBtn" aria-label="Buka keranjang">
-        🛍
-        <span class="cart-badge" id="cartBadge">0</span>
-      </button>
-      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Buka menu">☰</button>
+    <div class="nav-cta">
+      <a href="belanja.html" aria-label="Keranjang">🧺 <span class="cart-count">0</span></a>
+      <button class="burger" aria-label="Buka menu" aria-expanded="false">☰</button>
     </div>
   </div>
 </header>
 
-<!-- overlay gelap saat menu mobile / cart / modal terbuka -->
-<div class="shade" id="shade"></div>
+<main>
 
-<!-- panel menu mobile -->
-<nav class="mobile-panel" id="mobilePanel">
-  <a href="index.html">Beranda</a>
-  <a href="produk.html">Produk</a>
-  <a href="belanja.html">Belanja</a>
-  <a href="cerita.html">Cerita</a>
-  <a href="index.html#kontak">Kontak</a>
-</nav>
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-text reveal">
+        <span class="eyebrow">Anyaman Tangan Sejak Dulu</span>
+        <h1>Dirangkai Tangan,<br><em>Ditata</em> untuk Rumah Anda</h1>
+        <!-- GANTI: kalimat pembuka sesuai cerita UMKM kamu -->
+        <p class="hero-sub">Rangkai Kriya menenun rotan dan bambu pilihan dari pengrajin desa menjadi keranjang, lampu, tas, dan perabot yang tahan lama — dibuat perlahan, dengan tangan, bukan mesin.</p>
+        <div class="hero-actions">
+          <a href="belanja.html" class="btn">Lihat Koleksi →</a>
+          <a href="cerita.html" class="btn ghost">Cerita Kami</a>
+        </div>
+      </div>
+      <div class="hero-media reveal">
+        <div class="woven-frame">
+          <div class="woven-frame__inner">
+            <!-- GANTI: ganti <div class="woven-frame__placeholder"> ini dengan
+                 <img src="assets/hero-produk.jpg" alt="Foto produk anyaman utama"> -->
+            <div class="woven-frame__placeholder">FOTO HERO<br>(ganti dengan foto produk andalan, rasio 4:3)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<!-- ============ HERO ============ -->
-<section class="hero" id="beranda">
-  <div class="container hero-content reveal">
-    <p class="eyebrow">Kriya Asli Tepi Danau Toba</p>
-    <h1 class="title">Merajut Warisan, <br><em>Menenun Kehidupan</em></h1>
-    <p class="copy">
-      <!-- TODO: ganti dengan cerita singkat UMKM-mu sendiri -->
-      Setiap ulos, anyaman, dan ukiran di sini dibuat tangan oleh pengrajin
-      dari desa-desa sekitar Danau Toba. Membeli satu karya berarti
-      menghidupi satu tradisi.
-    </p>
-    <div class="hero-actions">
-      <a href="belanja.html" class="btn btn-primary">Belanja Sekarang</a>
-      <a href="cerita.html" class="btn btn-ghost">Cerita Kami</a>
+  <!-- ===== STRIP KEUNGGULAN SINGKAT ===== -->
+  <div class="strip">
+    <div class="wrap">
+      <ul>
+        <li>Bahan Rotan &amp; Bambu Pilihan</li>
+        <li>Dianyam Tangan oleh Pengrajin Lokal</li>
+        <li>Tahan Lama, Bukan Sekali Pakai</li>
+        <li>Ramah Lingkungan</li>
+      </ul>
     </div>
   </div>
 
-  <!-- TODO: ganti angka di bawah dengan data asli (jumlah pengrajin/produk terjual) -->
-  <div class="hero-card reveal">
-    <strong>30+</strong>
-    <span>Pengrajin mitra di sekitar Danau Toba</span>
+  <!-- ===== GRID PRODUK ===== -->
+  <section id="produk">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Koleksi Kami</span>
+        <h2>Empat Kategori, Satu Ketekunan yang Sama</h2>
+      </div>
+      <!-- ===== SLIDER PRODUK: tampil satu per satu, geser otomatis =====
+           GANTI: tiap <div class="slide"> = 1 kategori produk. Boleh tambah/kurangi
+           jumlah slide, JS di app.js akan menyesuaikan otomatis. -->
+      <div class="product-slider reveal" data-autoplay="4500">
+        <div class="slider-viewport">
+          <div class="slider-track">
+
+            <article class="slide">
+              <div class="woven-frame"><div class="woven-frame__inner"><div class="woven-frame__placeholder">FOTO<br>Keranjang</div></div></div>
+              <div class="card-body">
+                <span class="card-cat">Keranjang</span>
+                <h3>Keranjang Anyaman</h3>
+                <a href="belanja.html" class="btn ghost">Lihat Semua</a>
+              </div>
+            </article>
+
+            <article class="slide">
+              <div class="woven-frame"><div class="woven-frame__inner"><div class="woven-frame__placeholder">FOTO<br>Lampu Hias</div></div></div>
+              <div class="card-body">
+                <span class="card-cat">Pencahayaan</span>
+                <h3>Lampu Hias Rotan</h3>
+                <a href="belanja.html" class="btn ghost">Lihat Semua</a>
+              </div>
+            </article>
+
+            <article class="slide">
+              <div class="woven-frame"><div class="woven-frame__inner"><div class="woven-frame__placeholder">FOTO<br>Tas Anyaman</div></div></div>
+              <div class="card-body">
+                <span class="card-cat">Fesyen</span>
+                <h3>Tas Anyaman</h3>
+                <a href="belanja.html" class="btn ghost">Lihat Semua</a>
+              </div>
+            </article>
+
+            <article class="slide">
+              <div class="woven-frame"><div class="woven-frame__inner"><div class="woven-frame__placeholder">FOTO<br>Perabot Rumah</div></div></div>
+              <div class="card-body">
+                <span class="card-cat">Perabot</span>
+                <h3>Perabot Rumah</h3>
+                <a href="belanja.html" class="btn ghost">Lihat Semua</a>
+              </div>
+            </article>
+
+          </div>
+        </div>
+
+        <button class="slider-arrow prev" aria-label="Produk sebelumnya">←</button>
+        <button class="slider-arrow next" aria-label="Produk berikutnya">→</button>
+        <div class="slider-dots" role="tablist" aria-label="Pilih produk"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== KENAPA PILIH KAMI ===== -->
+  <section style="background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Kenapa Anyaman Tangan</span>
+        <h2>Kenapa Pilih Rangkai Kriya</h2>
+      </div>
+      <div class="benefits">
+        <div class="benefit reveal">
+          <span class="num">01</span>
+          <h3>Setiap Motif Unik</h3>
+          <p>Karena dianyam tangan, tidak ada dua produk yang benar-benar identik — setiap keranjang punya karakter serat sendiri.</p>
+        </div>
+        <div class="benefit reveal">
+          <span class="num">02</span>
+          <h3>Menopang Pengrajin Desa</h3>
+          <p>Setiap pembelian langsung mendukung penghasilan pengrajin rotan dan bambu di desa mitra kami.</p>
+        </div>
+        <div class="benefit reveal">
+          <span class="num">03</span>
+          <h3>Material yang Bisa Terurai</h3>
+          <p>Rotan dan bambu adalah material alami — jauh lebih ramah lingkungan dibanding plastik atau logam.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== VIDEO PROSES ===== -->
+  <section class="video-section">
+    <div class="wrap video-grid">
+      <div class="reveal">
+        <span class="eyebrow">Lihat Prosesnya</span>
+        <h2>Di Balik Setiap Anyaman, Ada Tangan yang Sabar</h2>
+        <p>Tonton bagaimana rotan mentah diproses, dijemur, lalu dianyam helai demi helai menjadi produk jadi.</p>
+        <a href="cerita.html" class="btn gold">Baca Cerita Lengkap →</a>
+      </div>
+      <div class="woven-frame reveal">
+        <div class="woven-frame__inner">
+          <!-- GANTI: ganti div placeholder ini dengan tag <video>, contoh:
+          <video controls poster="assets/video-poster.jpg">
+            <source src="assets/proses-anyaman.mp4" type="video/mp4">
+          </video> -->
+          <div class="woven-frame__placeholder">▶ VIDEO PROSES ANYAMAN<br>(ganti dengan file video .mp4 kamu)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CERITA TEASER ===== -->
+  <section>
+    <div class="wrap story">
+      <div class="woven-frame reveal">
+        <div class="woven-frame__inner">
+          <div class="woven-frame__placeholder">FOTO PENGRAJIN<br>(ganti dengan foto proses/pengrajin)</div>
+        </div>
+      </div>
+      <div class="reveal">
+        <span class="eyebrow">Tentang Kami</span>
+        <h2>UMKM Anyaman Sejak Dari Desa</h2>
+        <!-- GANTI: cerita singkat & tahun berdiri UMKM kamu -->
+        <p>Rangkai Kriya lahir dari keinginan menjaga tradisi menganyam tetap hidup, sambil membuka pasar baru bagi produk pengrajin lokal. Kami bekerja langsung dengan kelompok pengrajin di desa untuk memastikan kualitas dan keadilan harga.</p>
+        <a href="cerita.html" class="btn ghost">Selengkapnya →</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap footer-grid">
+    <div>
+      <div class="logo" style="color:var(--paper);margin-bottom:14px;"><span>*</span> Rangkai Kriya</div>
+      <!-- GANTI: alamat, nama badan usaha, jam kerja -->
+      <p>Anyaman rotan &amp; bambu buatan tangan dari pengrajin lokal.</p>
+      <p><strong>Rangkai Kriya Indonesia</strong><br>
+      Jl. Contoh Alamat No. 00, Kecamatan, Kabupaten,<br>
+      Provinsi, Indonesia</p>
+      <p>Jam Kerja: Senin–Jumat 08.00–16.00</p>
+    </div>
+    <div>
+      <h4>Menu</h4>
+      <ul>
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="produk.html">Produk</a></li>
+        <li><a href="belanja.html">Belanja</a></li>
+        <li><a href="cerita.html">Cerita Kami</a></li>
+        <li><a href="kontak.html">Kontak</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Toko Online</h4>
+      <!-- GANTI: link toko online asli kamu -->
+      <ul>
+        <li><a href="#">Tokopedia</a></li>
+        <li><a href="#">Shopee</a></li>
+        <li><a href="#">WhatsApp Order</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Sosial Media</h4>
+      <!-- GANTI: link sosial media asli kamu -->
+      <ul class="social" style="flex-direction:column;">
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">TikTok</a></li>
+        <li><a href="#">Facebook</a></li>
+      </ul>
+    </div>
   </div>
-</section>
-
-<!-- ============ MARQUEE ============ -->
-<div class="marquee">
-  <div class="marquee-track">
-    <span>TENUN ULOS ASLI</span><span>ANYAMAN PANDAN</span><span>UKIRAN GORGA</span><span>DIKIRIM DARI TEPI DANAU TOBA</span>
-    <span>TENUN ULOS ASLI</span><span>ANYAMAN PANDAN</span><span>UKIRAN GORGA</span><span>DIKIRIM DARI TEPI DANAU TOBA</span>
-  </div>
-</div>
-
-<!-- ============ TENTANG KAMI ============ -->
-<section class="section dark">
-  <div class="container split">
-    <div class="photo-stack reveal">
-      <!-- TODO: ganti dengan foto pengrajin/produk asli -->
-      <div class="photo-main photo-ulos"></div>
-      <div class="photo-small photo-tomok"></div>
-    </div>
-    <div class="reveal">
-      <p class="eyebrow">Cerita Kami</p>
-      <h2 class="section-title">Dari Tangan Pengrajin, <em>Untuk Rumahmu</em></h2>
-      <div class="copy">
-        <p>
-          <!-- TODO: ganti dengan cerita panjang tentang berdirinya UMKM -->
-          Rangkai Kriya lahir dari niat sederhana: menjaga agar keterampilan
-          menenun dan mengukir yang diwariskan turun-temurun di kampung-kampung
-          sekitar Danau Toba tidak hilang ditelan zaman.
-        </p>
-        <p>Kami bekerja langsung dengan pengrajin, membayar adil, dan memastikan setiap karya sampai ke tanganmu dengan cerita yang utuh.</p>
-      </div>
-      <a href="cerita.html" class="btn btn-ghost">Baca Selengkapnya</a>
-
-      <!-- TODO: ganti angka-angka di bawah dengan data asli -->
-      <div class="stats">
-        <div class="stat"><strong>8</strong><span>Tahun Berkarya</span></div>
-        <div class="stat"><strong>30+</strong><span>Pengrajin Mitra</span></div>
-        <div class="stat"><strong>500+</strong><span>Karya Terkirim</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ NILAI KAMI ============ -->
-<section class="section brown">
-  <div class="container reveal">
-    <p class="eyebrow">Kenapa Rangkai Kriya</p>
-    <h2 class="section-title">Tiga Hal yang <em>Kami Jaga</em></h2>
-    <div class="cards">
-      <div class="info-card">
-        <h3>Asli Buatan Tangan</h3>
-        <p>Tidak ada mesin cetak massal — setiap motif ditenun dan diukir satu per satu.</p>
-      </div>
-      <div class="info-card">
-        <h3>Adil untuk Pengrajin</h3>
-        <p>Harga ditentukan bersama pengrajin, bukan sepihak dari kami.</p>
-      </div>
-      <div class="info-card">
-        <h3>Cerita yang Terjaga</h3>
-        <p>Setiap produk datang dengan cerita asal-usul motif dan pembuatnya.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ PRODUK PILIHAN ============ -->
-<section class="section dark" id="produk">
-  <div class="container">
-    <div class="products-head reveal">
-      <div>
-        <p class="eyebrow">Produk Pilihan</p>
-        <h2 class="section-title">Karya <em>Terbaru</em></h2>
-      </div>
-      <div class="copy">
-        <a href="belanja.html" class="btn btn-ghost">Lihat Semua Produk</a>
-      </div>
-    </div>
-
-    <div class="filters reveal">
-      <input type="text" class="search" id="searchInput" placeholder="Cari produk, mis. ulos, anyaman...">
-      <div class="filter-pills" id="filterPills">
-        <button class="pill active" data-filter="semua">Semua</button>
-        <button class="pill" data-filter="tenun">Tenun</button>
-        <button class="pill" data-filter="anyaman">Anyaman</button>
-        <button class="pill" data-filter="ukiran">Ukiran</button>
-      </div>
-    </div>
-
-    <div class="product-grid reveal" id="productGrid">
-      <!-- diisi otomatis oleh app.js dari data produk -->
-    </div>
-  </div>
-</section>
-
-<!-- ============ BELI DI MARKETPLACE ============ -->
-<section class="section brown">
-  <div class="container reveal">
-    <p class="eyebrow">Belanja Lebih Mudah</p>
-    <h2 class="section-title">Scan &amp; Beli di <em>Marketplace</em></h2>
-    <div class="qr-grid">
-      <div class="qr-card">
-        <!-- TODO: ganti dengan gambar QR code asli toko -->
-        <img class="qr-img" src="img/qr-tokopedia.jpg" alt="QR Tokopedia">
-        <div class="qr-box">QR</div>
-        <div class="qr-name">Tokopedia</div>
-        <div class="qr-price">@rangkaikriya</div>
-      </div>
-      <div class="qr-card">
-        <img class="qr-img" src="img/qr-shopee.jpg" alt="QR Shopee">
-        <div class="qr-box">QR</div>
-        <div class="qr-name">Shopee</div>
-        <div class="qr-price">@rangkaikriya</div>
-      </div>
-      <div class="qr-card">
-        <img class="qr-img" src="img/qr-tiktok.jpg" alt="QR TikTok Shop">
-        <div class="qr-box">QR</div>
-        <div class="qr-name">TikTok Shop</div>
-        <div class="qr-price">@rangkaikriya</div>
-      </div>
-      <div class="qr-card">
-        <img class="qr-img" src="img/qr-whatsapp.jpg" alt="QR WhatsApp">
-        <div class="qr-box">QR</div>
-        <div class="qr-name">WhatsApp</div>
-        <div class="qr-price">Chat Langsung</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ TESTIMONI ============ -->
-<section class="section lake">
-  <div class="container reveal">
-    <div class="quote-panel">
-      <!-- TODO: ganti dengan testimoni asli pelanggan -->
-      <blockquote>"Kualitas tenunnya rapi sekali, dan aku suka karena tahu siapa yang membuatnya."</blockquote>
-      <cite>— Pelanggan Rangkai Kriya</cite>
-    </div>
-  </div>
-</section>
-
-<!-- ============ FOOTER ============ -->
-<footer class="footer" id="kontak">
-  <div class="container">
-    <div class="footer-grid">
-      <div>
-        <div class="brand">Rangkai<span>Kriya</span></div>
-        <p>Kriya tangan asli dari pengrajin di sekitar Danau Toba — tenun, anyaman, dan ukiran dengan cerita di setiap karyanya.</p>
-      </div>
-      <div>
-        <h3>Navigasi</h3>
-        <a href="index.html">Beranda</a>
-        <a href="produk.html">Produk</a>
-        <a href="belanja.html">Belanja</a>
-        <a href="cerita.html">Cerita</a>
-      </div>
-      <div>
-        <h3>Kontak</h3>
-        <!-- TODO: ganti dengan kontak asli -->
-        <a href="https://wa.me/6280000000000" target="_blank" rel="noopener">WhatsApp</a>
-        <a href="mailto:halo@rangkaikriya.id">halo@rangkaikriya.id</a>
-      </div>
-      <div>
-        <h3>Ikuti Kami</h3>
-        <a href="#" target="_blank" rel="noopener">Instagram</a>
-        <a href="#" target="_blank" rel="noopener">TikTok</a>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span>© 2026 Rangkai Kriya. Seluruh hak cipta dilindungi.</span>
-      <span>Dibuat dengan bangga di tepi Danau Toba</span>
-    </div>
-    <p class="photo-credit">Foto latar beranda: "Panoramic View of Lake Toba from Holbung Hill, Samosir, North Sumatra" &amp; "Hills of Samosir Island seen from BDGS", via Wikimedia Commons.</p>
+  <div class="wrap footer-bottom">
+    <span>© 2026 Rangkai Kriya. Semua hak dilindungi.</span>
+    <span>Dibuat dengan bangga di Indonesia.</span>
   </div>
 </footer>
 
-<!-- ============ CART DRAWER ============ -->
-<aside class="cart-drawer" id="cartDrawer">
-  <div class="drawer-head">
-    <div class="drawer-title">Keranjang</div>
-    <button class="close-btn" id="closeCart">✕</button>
-  </div>
-  <div class="drawer-body" id="cartBody">
-    <div class="cart-empty">Keranjangmu masih kosong.</div>
-  </div>
-  <div class="drawer-foot">
-    <div class="subtotal">
-      <span>Subtotal</span>
-      <strong id="cartSubtotal">Rp0</strong>
-    </div>
-    <button class="btn whatsapp" id="checkoutBtn">Checkout via WhatsApp</button>
-    <button class="clear-cart" id="clearCartBtn">Kosongkan Keranjang</button>
-  </div>
-</aside>
-
-<!-- ============ MODAL QUICK VIEW PRODUK ============ -->
-<div class="modal" id="productModal">
-  <div class="modal-card">
-    <button class="modal-close close-btn" id="closeModal">✕</button>
-    <img id="modalImg" src="" alt="">
-    <div class="modal-content">
-      <div class="product-category" id="modalCategory"></div>
-      <h2 id="modalName"></h2>
-      <p id="modalDesc"></p>
-      <div class="modal-price" id="modalPrice"></div>
-      <div class="modal-actions">
-        <button class="btn btn-primary" id="modalAddBtn">+ Tambah ke Keranjang</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ============ TOAST ============ -->
-<div class="toast" id="toast"></div>
-
-<script src="app.js"></script>
+<script src="js/app.js"></script>
 </body>
 </html>
